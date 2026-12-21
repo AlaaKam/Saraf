@@ -1,765 +1,339 @@
-\<!DOCTYPE html>
-
-\<html lang="ar" dir="rtl">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
-\<meta name="theme-color" content="#07152f">
-
-\<title>صرّاف | Saraf\</title>
-
-\<meta name="description" content="صرّاف تطبيق مجاني لأسعار الدولار بالدينار العراقي والتومان الإيراني والذهب عيار 21، مع حاسبة تحويل العملات.">
-
-\<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-\<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-
-\<link href="[https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic\:wght@400;500;600;700&family=Vazirmatn\:wght@400;500;600;700&family=Manrope\:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic\:wght@400;500;600;700\&family=Vazirmatn\:wght@400;500;600;700\&family=Manrope\:wght@400;500;600;700;800\&display=swap)" rel="stylesheet">
-
-\<style>
-\:root {
-&#x20;   \--bg: #07152f;
-&#x20;   \--bg2: #0b1e40;
-&#x20;   \--card: #10264b;
-&#x20;   \--line: #244b82;
-&#x20;   \--text: #f5f8ff;
-&#x20;   \--muted: #a9bddc;
-&#x20;   \--mint: #27d2a6;
-&#x20;   \--gold: #f0c65d;
-}
-
-\* {
-&#x20;   box-sizing: border-box;
-&#x20;   margin: 0;
-&#x20;   padding: 0;
-}
-
-html {
-&#x20;   scroll-behavior: smooth;
-}
-
-body {
-&#x20;   background: var(--bg);
-&#x20;   color: var(--text);
-&#x20;   font-family: 'IBM Plex Sans Arabic', sans-serif;
-&#x20;   line-height: 1.8;
-}
-
-body.en {
-&#x20;   font-family: 'Manrope', sans-serif;
-&#x20;   direction: ltr;
-}
-
-body.fa {
-&#x20;   font-family: 'Vazirmatn', sans-serif;
-&#x20;   direction: rtl;
-}
-
-.container {
-&#x20;   width: min(1160px, calc(100% - 40px));
-&#x20;   margin: auto;
-}
-
-a {
-&#x20;   color: inherit;
-&#x20;   text-decoration: none;
-}
-
-/\* HEADER \*/
-
-header {
-&#x20;   height: 82px;
-&#x20;   display: flex;
-&#x20;   align-items: center;
-&#x20;   justify-content: space-between;
-&#x20;   border-bottom: 1px solid rgba(255,255,255,.1);
-}
-
-.logo {
-&#x20;   font-size: 22px;
-&#x20;   font-weight: 700;
-}
-
-.logo small {
-&#x20;   display: block;
-&#x20;   font: 700 10px Manrope;
-&#x20;   letter-spacing: 3px;
-&#x20;   color: var(--muted);
-}
-
-nav {
-&#x20;   display: flex;
-&#x20;   align-items: center;
-&#x20;   gap: 25px;
-&#x20;   font-size: 14px;
-&#x20;   color: var(--muted);
-}
-
-nav a\:hover {
-&#x20;   color: var(--mint);
-}
-
-.lang {
-&#x20;   background: transparent;
-&#x20;   color: white;
-&#x20;   border: 1px solid var(--line);
-&#x20;   border-radius: 30px;
-&#x20;   padding: 7px 15px;
-&#x20;   cursor: pointer;
-}
-
-/\* HERO \*/
-
-.hero {
-&#x20;   display: grid;
-&#x20;   grid-template-columns: 1fr 1fr;
-&#x20;   gap: 50px;
-&#x20;   align-items: center;
-&#x20;   padding: 90px 0;
-}
-
-.badge {
-&#x20;   display: inline-block;
-&#x20;   color: var(--mint);
-&#x20;   background: rgba(39,210,166,.08);
-&#x20;   border: 1px solid rgba(39,210,166,.2);
-&#x20;   border-radius: 30px;
-&#x20;   padding: 7px 16px;
-&#x20;   font-size: 13px;
-}
-
-h1 {
-&#x20;   font-size: clamp(42px, 5vw, 68px);
-&#x20;   line-height: 1.3;
-&#x20;   margin: 25px 0;
-}
-
-.accent {
-&#x20;   color: var(--mint);
-}
-
-.hero p {
-&#x20;   color: var(--muted);
-&#x20;   font-size: 17px;
-&#x20;   max-width: 540px;
-&#x20;   margin-bottom: 28px;
-}
-
-.buttons {
-&#x20;   display: flex;
-&#x20;   gap: 12px;
-&#x20;   flex-wrap: wrap;
-}
-
-.btn {
-&#x20;   padding: 13px 23px;
-&#x20;   border-radius: 12px;
-&#x20;   font-weight: 700;
-&#x20;   font-size: 14px;
-&#x20;   display: inline-block;
-}
-
-.primary {
-&#x20;   background: var(--mint);
-&#x20;   color: #06251f;
-}
-
-.secondary {
-&#x20;   border: 1px solid var(--line);
-}
-
-.btn\:hover {
-&#x20;   transform: translateY(-2px);
-}
-
-.hero-image {
-&#x20;   text-align: center;
-}
-
-.hero-image img {
-&#x20;   width: min(340px, 90%);
-&#x20;   border-radius: 28px;
-&#x20;   box-shadow: 0 30px 90px rgba(0,0,0,.4);
-}
-
-/\* SECTIONS \*/
-
-section {
-&#x20;   padding: 80px 0;
-&#x20;   border-top: 1px solid rgba(255,255,255,.08);
-}
-
-.section-title {
-&#x20;   text-align: center;
-&#x20;   margin-bottom: 45px;
-}
-
-.section-title h2 {
-&#x20;   font-size: 34px;
-&#x20;   margin-bottom: 10px;
-}
-
-.section-title p {
-&#x20;   color: var(--muted);
-}
-
-/\* RATES \*/
-
-.rates {
-&#x20;   max-width: 850px;
-&#x20;   margin: auto;
-&#x20;   background: linear-gradient(135deg,#123b78,#10264b);
-&#x20;   border: 1px solid var(--line);
-&#x20;   border-radius: 22px;
-&#x20;   padding: 25px 30px;
-}
-
-.rate {
-&#x20;   display: flex;
-&#x20;   justify-content: space-between;
-&#x20;   align-items: center;
-&#x20;   padding: 18px 0;
-&#x20;   border-bottom: 1px solid rgba(255,255,255,.1);
-&#x20;   gap: 15px;
-}
-
-.rate\:last-child {
-&#x20;   border: none;
-}
-
-.rate-name {
-&#x20;   color: var(--muted);
-&#x20;   font-size: 16px;
-}
-
-.rate-value {
-&#x20;   font: 700 25px Manrope;
-&#x20;   direction: ltr;
-}
-
-.gold {
-&#x20;   color: var(--gold);
-}
-
-/\* CURRENCIES \*/
-
-.currencies {
-&#x20;   display: grid;
-&#x20;   grid-template-columns: repeat(3,1fr);
-&#x20;   gap: 15px;
-&#x20;   margin-top: 25px;
-}
-
-.currency {
-&#x20;   background: rgba(255,255,255,.03);
-&#x20;   border: 1px solid var(--line);
-&#x20;   padding: 15px;
-&#x20;   text-align: center;
-&#x20;   border-radius: 14px;
-&#x20;   font: 600 16px Manrope;
-}
-
-/\* FEATURES \*/
-
-.features {
-&#x20;   display: grid;
-&#x20;   grid-template-columns: repeat(3,1fr);
-&#x20;   gap: 17px;
-}
-
-.feature {
-&#x20;   background: linear-gradient(145deg,#10264b,#0b1e40);
-&#x20;   border: 1px solid rgba(91,145,213,.2);
-&#x20;   border-radius: 18px;
-&#x20;   padding: 25px;
-}
-
-.feature-icon {
-&#x20;   font-size: 26px;
-&#x20;   color: var(--mint);
-&#x20;   margin-bottom: 12px;
-}
-
-.feature h3 {
-&#x20;   margin-bottom: 8px;
-&#x20;   font-size: 18px;
-}
-
-.feature p {
-&#x20;   color: var(--muted);
-&#x20;   font-size: 14px;
-}
-
-/\* SCREENSHOTS \*/
-
-.screenshots {
-&#x20;   display: grid;
-&#x20;   grid-template-columns: repeat(4,1fr);
-&#x20;   gap: 18px;
-}
-
-.screenshots img {
-&#x20;   width: 100%;
-&#x20;   border-radius: 17px;
-&#x20;   border: 1px solid var(--line);
-}
-
-/\* SOURCES \*/
-
-.sources {
-&#x20;   display: grid;
-&#x20;   grid-template-columns: 1fr 1fr;
-&#x20;   gap: 20px;
-}
-
-.source-card {
-&#x20;   background: var(--card);
-&#x20;   border: 1px solid var(--line);
-&#x20;   border-radius: 18px;
-&#x20;   padding: 25px;
-}
-
-.source-card h3 {
-&#x20;   margin-bottom: 15px;
-}
-
-.source-card p {
-&#x20;   color: var(--muted);
-&#x20;   font-size: 14px;
-&#x20;   margin: 10px 0;
-}
-
-.source-card a {
-&#x20;   color: var(--mint);
-}
-
-/\* DOWNLOAD \*/
-
-.download {
-&#x20;   background: linear-gradient(110deg,#104d62,#123d63,#172e58);
-&#x20;   border: 1px solid rgba(39,210,166,.25);
-&#x20;   border-radius: 23px;
-&#x20;   padding: 40px;
-&#x20;   display: flex;
-&#x20;   justify-content: space-between;
-&#x20;   align-items: center;
-&#x20;   gap: 25px;
-}
-
-.download p {
-&#x20;   color: var(--muted);
-}
-
-/\* FOOTER \*/
-
-footer {
-&#x20;   border-top: 1px solid rgba(255,255,255,.1);
-&#x20;   padding: 30px 0;
-&#x20;   display: flex;
-&#x20;   justify-content: space-between;
-&#x20;   flex-wrap: wrap;
-&#x20;   gap: 15px;
-&#x20;   color: var(--muted);
-&#x20;   font-size: 13px;
-}
-
-footer a\:hover {
-&#x20;   color: var(--mint);
-}
-
-/\* LANGUAGE \*/
-
-[data-ar], [data-en], [data-fa] {
-&#x20;   display: none;
-}
-
-html[lang="ar"] [data-ar],
-html[lang="en"] [data-en],
-html[lang="fa"] [data-fa] {
-&#x20;   display: initial;
-}
-
-@media(max-width:800px) {
-&#x20;   .hero {
-&#x20;       grid-template-columns: 1fr;
-&#x20;       text-align: center;
-&#x20;   }
-
-&#x20;   .hero p {
-&#x20;       margin-inline: auto;
-&#x20;   }
-
-&#x20;   .buttons {
-&#x20;       justify-content: center;
-&#x20;   }
-
-&#x20;   .features {
-&#x20;       grid-template-columns: repeat(2,1fr);
-&#x20;   }
-
-&#x20;   .screenshots {
-&#x20;       grid-template-columns: repeat(2,1fr);
-&#x20;   }
-}
-
-@media(max-width:550px) {
-&#x20;   nav {
-&#x20;       gap: 10px;
-&#x20;   }
-
-&#x20;   nav a {
-&#x20;       display: none;
-&#x20;   }
-
-&#x20;   .features {
-&#x20;       grid-template-columns: 1fr;
-&#x20;   }
-
-&#x20;   .currencies {
-&#x20;       grid-template-columns: repeat(2,1fr);
-&#x20;   }
-
-&#x20;   .sources {
-&#x20;       grid-template-columns: 1fr;
-&#x20;   }
-
-&#x20;   .download {
-&#x20;       flex-direction: column;
-&#x20;       align-items: flex-start;
-&#x20;   }
-
-&#x20;   .section-title h2 {
-&#x20;       font-size: 27px;
-&#x20;   }
-}
-\</style>
-
-\</head>
-
-\<body>
-
-\<div class="container">
-
-\<header>
-&#x20;   \<a href="#" class="logo">
-&#x20;       صرّاف
-&#x20;       \<small>SARAF\</small>
-&#x20;   \</a>
-
-```
-<nav>
-    <a href="#features"><span data-ar>المميزات</span><span data-en>Features</span><span data-fa>امکانات</span></a>
-    <a href="#screens"><span data-ar>صور التطبيق</span><span data-en>Screenshots</span><span data-fa>تصاویر</span></a>
-    <a href="#sources"><span data-ar>المصادر</span><span data-en>Sources</span><span data-fa>منابع</span></a>
-    <a href="privacy.html"><span data-ar>الخصوصية</span><span data-en>Privacy</span><span data-fa>حریم خصوصی</span></a>
-    <button class="lang" onclick="changeLanguage()">EN</button>
-</nav>
-```
-
-\</header>
-
-\<main>
-
-\<section class="hero">
-
-```
-<div>
-    <div class="badge">
-        <span data-ar>أسعار السوق في مكان واحد</span>
-        <span data-en>Market rates in one place</span>
-        <span data-fa>نرخ‌های بازار در یک‌جا</span>
-    </div>
-
-    <h1>
-        <span data-ar>كل الأسعار،<br><span class="accent">بمكان واحد.</span></span>
-        <span data-en>All your rates,<br><span class="accent">in one place.</span></span>
-        <span data-fa>همه نرخ‌ها،<br><span class="accent">در یک‌جا.</span></span>
-    </h1>
-
-    <p>
-        <span data-ar>أسعار الدولار بالدينار العراقي والتومان الإيراني، وسعر الذهب عيار 21، مع حاسبة تحويل لأكثر من 30 عملة.</span>
-        <span data-en>Track the US dollar against the Iraqi dinar and Iranian toman, follow 21-karat gold, and convert between more than 30 currencies.</span>
-        <span data-fa>نرخ دلار به دینار عراق و تومان ایران، قیمت طلای ۲۱ عیار و مبدل بیش از ۳۰ ارز.</span>
-    </p>
-
-    <div class="buttons">
-        <a class="btn primary" href="https://github.com/AlaaKam/Saraf/releases/latest/download/Saraf-store.apk">
-            ↓ <span data-ar>تحميل التطبيق</span><span data-en>Download APK</span><span data-fa>دریافت برنامه</span>
-        </a>
-
-        <a class="btn secondary" href="#features">
-            <span data-ar>اكتشف المميزات</span>
-            <span data-en>Explore features</span>
-            <span data-fa>امکانات برنامه</span>
-        </a>
-    </div>
-
-    <p style="font-size:12px;margin-top:18px">
-        <span data-ar>مجاني · بدون إعلانات · لا يجمع بياناتك</span>
-        <span data-en>Free · No ads · No personal data collection</span>
-        <span data-fa>رایگان · بدون تبلیغات · بدون جمع‌آوری اطلاعات شخصی</span>
-    </p>
-</div>
-
-<div class="hero-image">
-    <img src="assets/app-main.webp" alt="Saraf application">
-</div>
-```
-
-\</section>
-
-\<section>
-
-```
-<div class="section-title">
-    <h2>
-        <span data-ar>أهم الأسعار اليومية</span>
-        <span data-en>Key Daily Rates</span>
-        <span data-fa>نرخ‌های مهم روزانه</span>
-    </h2>
-    <p>
-        <span data-ar>تابع أسعار السوق الموازي للدينار والتومان والذهب.</span>
-        <span data-en>Follow parallel-market rates for dinar, toman and gold.</span>
-        <span data-fa>نرخ بازار آزاد دینار، تومان و طلا را دنبال کنید.</span>
-    </p>
-</div>
-
-<div class="rates">
-
-    <div class="rate">
-        <div class="rate-name">🇮🇶
-            <span data-ar>الدولار مقابل الدينار العراقي</span>
-            <span data-en>USD / Iraqi Dinar</span>
-            <span data-fa>دلار / دینار عراق</span>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <meta name="description" content="صرّاف تطبيق مجاني لأسعار الدولار بالدينار العراقي والتومان الإيراني، الذهب عيار 21، وتحويل العملات.">
+  <title>صرّاف Saraf — أسعار الصرف والذهب</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07152f;--bg2:#0b1e40;--card:#10264b;--card2:#0c2042;
+      --line:#244b82;--line2:rgba(91,145,213,.22);--text:#f5f8ff;
+      --muted:#a9bddc;--mint:#27d2a6;--mint2:#54e1b9;--gold:#f0c65d;
+      --red:#f06b79;--blue:#174b91;--shadow:0 25px 70px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173e7c 0,transparent 43%),linear-gradient(180deg,#091a38 0%,var(--bg) 62%,#061127 100%);color:var(--text);font-family:"IBM Plex Sans Arabic",Manrope,sans-serif;line-height:1.75}
+    body.fa{font-family:"Vazirmatn","IBM Plex Sans Arabic",sans-serif}
+    body.fa h1,body.fa h2,body.fa h3,body.fa p,body.fa a,body.fa button,body.fa figcaption{font-family:"Vazirmatn","IBM Plex Sans Arabic",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px,calc(100% - 44px));margin:auto}
+    .header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line2);position:sticky;top:0;z-index:20;background:rgba(7,21,47,.86);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}
+    .brand img{width:43px;height:43px;object-fit:cover;border-radius:13px;border:1px solid var(--line)}
+    .brand small{display:block;direction:ltr;text-align:right;font:700 10px Manrope;letter-spacing:2.5px;color:var(--muted);line-height:1.2}
+    .nav{display:flex;align-items:center;gap:27px;color:#c0cfe5;font-size:14px}
+    .nav a:hover{color:var(--mint)}
+    .lang-btn{border:1px solid var(--line);border-radius:30px;padding:7px 15px;background:transparent;color:var(--text);cursor:pointer;font-weight:600}
+    .menu-btn{display:none;border:1px solid var(--line);background:transparent;color:white;border-radius:10px;padding:7px 11px}
+    .hero{display:grid;grid-template-columns:1fr .92fr;gap:60px;align-items:center;padding:85px 0 105px;min-height:680px}
+    .badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(39,210,166,.28);background:rgba(39,210,166,.08);color:var(--mint2);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600}
+    .badge i{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 13px var(--mint)}
+    h1{font-size:clamp(42px,5.6vw,70px);line-height:1.2;letter-spacing:-1.5px;margin:22px 0 18px;font-weight:700}
+    h1 .accent{color:var(--mint)}
+    .hero-copy{font-size:18px;color:var(--muted);max-width:590px;margin:0 0 28px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 21px;border-radius:13px;font-size:14px;font-weight:700;transition:.2s;border:1px solid transparent}
+    .btn-primary{background:linear-gradient(135deg,#31ddb0,#1fc49b);color:#06251f;box-shadow:0 12px 32px rgba(39,210,166,.18)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(39,210,166,.27)}
+    .btn-outline{border-color:var(--line);color:#e8f1ff;background:rgba(255,255,255,.02)}
+    .btn-outline:hover{border-color:var(--mint);color:var(--mint)}
+    .micro{font-size:12px;color:#8199bd;margin-top:17px}
+    .hero-art{position:relative;display:grid;place-items:center;min-height:520px}
+    .hero-glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#126b91;filter:blur(110px);opacity:.28}
+    .hero-shot{position:relative;width:min(340px,78%);border-radius:30px;border:1px solid #2b5a98;box-shadow:0 30px 90px rgba(0,0,0,.5);transform:rotate(2deg);overflow:hidden;background:#0a1a37}
+    .hero-shot img{display:block;width:100%;height:auto}
+    .floating-note{position:absolute;bottom:40px;left:-5px;padding:13px 18px;background:rgba(16,38,75,.95);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}
+    .floating-note strong{display:block;color:var(--gold);font:700 14px Manrope;direction:ltr}
+    .section{padding:82px 0;border-top:1px solid var(--line2)}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+    .kicker{font:700 11px Manrope;letter-spacing:2px;text-transform:uppercase;color:var(--mint);direction:ltr}
+    h2{font-size:clamp(28px,3.5vw,39px);line-height:1.3;margin:8px 0 10px}
+    .section-head p{color:var(--muted);margin:0;font-size:16px}
+    .rate-panel{max-width:900px;margin:0 auto;background:linear-gradient(135deg,#123b78,#102c5c 58%,#10264b);border:1px solid #3267a8;border-radius:25px;padding:25px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .rate-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.035),transparent 70%);pointer-events:none}
+    .rate-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 3px;border-bottom:1px solid rgba(255,255,255,.09)}
+    .rate-row:last-of-type{border:0}
+    .rate-name{display:flex;align-items:center;gap:12px;color:#c2d2eb;font-size:17px}
+    .flag{font-size:24px}
+    .rate-value{font:700 clamp(21px,3vw,31px) Manrope;direction:ltr;white-space:nowrap}
+    .down{color:var(--red);font-size:16px}.up{color:var(--mint);font-size:16px}
+    .gold-value{color:var(--gold)}
+    .index-link{text-align:center;color:var(--mint);font-weight:600;padding-top:14px}
+    .currency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+    .currency{border:1px solid var(--line);border-radius:16px;padding:13px 16px;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:center;gap:10px;font:600 17px Manrope;direction:ltr}
+    .currency b{color:var(--gold);font-weight:600}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:linear-gradient(145deg,rgba(16,38,75,.96),rgba(10,29,60,.96));border:1px solid var(--line2);border-radius:18px;padding:23px;min-height:180px}
+    .feature-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:rgba(39,210,166,.1);color:var(--mint);font-size:21px;margin-bottom:13px}
+    .feature h3{font-size:17px;margin:0 0 5px}.feature p{font-size:13px;color:var(--muted);margin:0}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;align-items:start}
+    .gallery-card{margin:0;background:#0c1d3b;border:1px solid var(--line);border-radius:18px;padding:9px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.18)}
+    .gallery-card img{display:block;width:100%;height:auto;border-radius:11px}
+    .gallery-card figcaption{text-align:center;padding:10px 3px 3px;font-size:13px;color:#c5d5eb}
+    .gallery-tools{display:flex;justify-content:center;gap:9px;margin-top:24px}
+    .gallery-tools button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 17px;border-radius:30px;cursor:pointer}
+    .gallery-tools button.active{background:var(--mint);color:#05271f;border-color:var(--mint)}
+    .detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .detail-card{padding:25px;background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--line2);border-radius:18px}
+    .detail-card h3{margin:0 0 12px;font-size:18px}
+    .detail-card p,.detail-card li{color:var(--muted);font-size:14px}
+    .detail-card ul{padding-inline-start:20px;margin:0}
+    .source-list{display:grid;gap:11px}
+    .source{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line2);padding-bottom:9px;font-size:13px;color:var(--muted)}
+    .source:last-child{border:0;padding:0}
+    .source a{color:var(--mint2);direction:ltr}
+    .download-box{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:32px;border-radius:23px;background:linear-gradient(110deg,#104d62,#123d63 50%,#172e58);border:1px solid rgba(39,210,166,.25);box-shadow:var(--shadow)}
+    .download-box h2{font-size:27px;margin:0 0 5px}.download-box p{margin:0;color:#c0d5e5;font-size:14px}
+    .disclaimer{margin-top:18px;padding:15px 18px;border:1px solid rgba(240,198,93,.2);background:rgba(240,198,93,.055);border-radius:13px;color:#c9c4ad;font-size:12px}
+    footer{padding:30px 0 38px;border-top:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#8197b7;font-size:12px}
+    footer a:hover{color:var(--mint)}
+    .ltr{direction:ltr;font-family:Manrope,sans-serif}
+    body.en{direction:ltr;font-family:Manrope,"IBM Plex Sans Arabic",sans-serif}
+    body.en .brand small{text-align:left}
+    body.en .rate-value,body.en .currency{direction:ltr}
+    body.en .source a{direction:ltr}
+    body.fa{direction:rtl}
+    [data-ar],[data-en],[data-fa]{display:none}
+    html[lang="ar"] [data-ar],html[lang="en"] [data-en],html[lang="fa"] [data-fa]{display:initial}
+    .gallery-card[hidden]{display:none}
+    @media(max-width:900px){
+      .hero{gap:25px;padding:65px 0 75px;min-height:unset}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .nav{gap:16px}
+    }
+    @media(max-width:680px){
+      .container{width:min(100% - 30px,1160px)}
+      .header{height:70px}
+      .nav{gap:9px}.nav a{display:none}
+      .menu-btn{display:inline-block}
+      .hero{grid-template-columns:1fr;text-align:center;padding:50px 0 65px}
+      .hero-copy{margin:0 auto 24px;font-size:16px}
+      .buttons{justify-content:center}
+      .hero-art{min-height:455px}
+      .hero-shot{width:min(285px,70%)}
+      .floating-note{left:0;bottom:22px}
+      .section{padding:62px 0}
+      .rate-panel{padding:17px 15px}
+      .rate-name{font-size:13px;gap:8px}
+      .rate-value{font-size:21px}
+      .currency-grid{gap:8px}
+      .currency{font-size:13px;padding:11px 5px;gap:6px}
+      .feature-grid{grid-template-columns:1fr}
+      .gallery{gap:10px}
+      .gallery-card{padding:6px;border-radius:13px}
+      .gallery-card figcaption{font-size:11px}
+      .detail-layout{grid-template-columns:1fr}
+      .download-box{align-items:flex-start;flex-direction:column;padding:25px}
+      footer{align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a class="brand" href="#" aria-label="Saraf">
+        <img src="icon.png" alt="Saraf icon" onerror="this.style.display='none'">
+        <span>صرّاف <small>SARAF</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#features"><span data-ar>المميزات</span><span data-en>Features</span><span data-fa>امکانات</span></a>
+        <a href="#screens"><span data-ar>صور التطبيق</span><span data-en>Screenshots</span><span data-fa>تصاویر برنامه</span></a>
+        <a href="#sources"><span data-ar>مصادر البيانات</span><span data-en>Data sources</span><span data-fa>منابع داده</span></a>
+        <a href="privacy.html"><span data-ar>الخصوصية</span><span data-en>Privacy</span><span data-fa>حریم خصوصی</span></a>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">☰</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="badge"><i></i><span data-ar>أسعار السوق في مكان واحد</span><span data-en>Market rates in one place</span><span data-fa>نرخ‌های بازار در یک‌جا</span></div>
+          <h1>
+            <span data-ar>كل الأسعار،<br><span class="accent">بمكان واحد.</span></span>
+            <span data-en>All your rates,<br><span class="accent">in one place.</span></span>
+            <span data-fa>همه نرخ‌ها،<br><span class="accent">در یک‌جا.</span></span>
+          </h1>
+          <p class="hero-copy">
+            <span data-ar>أسعار الدولار بالدينار العراقي والتومان الإيراني، وسعر الذهب عيار 21، مع حاسبة تحويل لأكثر من 30 عملة.</span>
+            <span data-en>Track the US dollar against the Iraqi dinar and Iranian toman, follow 21-karat gold, and convert between more than 30 currencies.</span>
+            <span data-fa>نرخ دلار به دینار عراق و تومان ایران، قیمت طلای ۲۱ عیار و مبدل بیش از ۳۰ ارز.</span>
+          </p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="https://github.com/AlaaKam/Saraf/releases/latest/download/Saraf-store.apk">
+              <span>↓</span><span data-ar>تحميل التطبيق</span><span data-en>Download APK</span><span data-fa>دریافت برنامه</span>
+            </a>
+            <a class="btn btn-outline" href="#features"><span data-ar>اكتشف المميزات</span><span data-en>Explore features</span><span data-fa>مشاهده امکانات</span><span>↙</span></a>
+          </div>
+          <div class="micro"><span data-ar>مجاني · بدون إعلانات · لا يجمع بياناتك</span><span data-en>Free · No ads · No personal data collection</span><span data-fa>رایگان · بدون تبلیغات · بدون جمع‌آوری اطلاعات شخصی</span></div>
         </div>
-        <div class="rate-value">IQD</div>
-    </div>
-
-    <div class="rate">
-        <div class="rate-name">🇮🇷
-            <span data-ar>الدولار مقابل التومان الإيراني</span>
-            <span data-en>USD / Iranian Toman</span>
-            <span data-fa>دلار / تومان ایران</span>
+        <div class="hero-art">
+          <div class="hero-glow"></div>
+          <div class="hero-shot"><img src="assets/app-main.webp" alt="واجهة تطبيق صرّاف لأسعار الصرف والحاسبة"></div>
+          <div class="floating-note"><span data-ar>تابع الأسعار بسهولة</span><span data-en>Rates at a glance</span><span data-fa>نرخ‌ها را آسان دنبال کنید</span><strong>SARAF · صرّاف</strong></div>
         </div>
-        <div class="rate-value">TOMAN</div>
-    </div>
+      </section>
 
-    <div class="rate">
-        <div class="rate-name">🟡
-            <span data-ar>مثقال الذهب عيار 21</span>
-            <span data-en>21K Gold Mithqal</span>
-            <span data-fa>مثقال طلای ۲۱ عیار</span>
+      <section class="section" id="rates">
+        <div class="section-head">
+          <div class="kicker">LIVE MARKET OVERVIEW</div>
+          <h2><span data-ar>أهم الأسعار اليومية</span><span data-en>Key daily rates</span><span data-fa>نرخ‌های مهم روزانه</span></h2>
+          <p><span data-ar>يعرض صرّاف أسعار السوق الموازي، مع توضيح اتجاه آخر تغيير.</span><span data-en>Saraf displays parallel-market rates and indicates the direction of the latest change.</span><span data-fa>صرّاف نرخ‌های بازار آزاد را همراه با جهت آخرین تغییر نمایش می‌دهد.</span></p>
         </div>
-        <div class="rate-value gold">GOLD</div>
-    </div>
+        <div class="rate-panel">
+          <div class="rate-row">
+            <div class="rate-name"><span class="flag">🇮🇶</span><span data-ar>1 دولار أمريكي</span><span data-en>1 US dollar</span><span data-fa>۱ دلار آمریکا</span></div>
+            <div class="rate-value">— <span class="down">▼</span> <span data-ar>دينار عراقي</span><span data-en>IQD</span><span data-fa>دینار عراق</span></div>
+          </div>
+          <div class="rate-row">
+            <div class="rate-name"><span class="flag">🇮🇷</span><span data-ar>1 دولار أمريكي</span><span data-en>1 US dollar</span><span data-fa>۱ دلار آمریکا</span></div>
+            <div class="rate-value">— <span class="down">▼</span> <span data-ar>تومان إيراني</span><span data-en>Toman</span><span data-fa>تومان</span></div>
+          </div>
+          <div class="rate-row">
+            <div class="rate-name"><span class="flag">🟡</span><span data-ar>مثقال ذهب عيار 21</span><span data-en>21-karat gold · mithqal</span><span data-fa>مثقال طلای ۲۱ عیار</span></div>
+            <div class="rate-value gold-value">— <span class="up">▲</span> <span data-ar>دينار عراقي</span><span data-en>IQD</span><span data-fa>دینار عراق</span></div>
+          </div>
+          <div class="index-link">📈 <span data-ar>مؤشر الأسعار داخل التطبيق</span><span data-en>Price index inside the app</span><span data-fa>شاخص قیمت در برنامه</span></div>
+        </div>
+        <div class="currency-grid" aria-label="Other currencies">
+          <div class="currency">🇬🇧 <b>£</b> GBP</div><div class="currency">🇪🇺 <b>€</b> EUR</div><div class="currency">🇨🇳 <b>¥</b> CNY</div>
+          <div class="currency">🇦🇪 <b>Dh</b> AED</div><div class="currency">🇹🇷 <b>₺</b> TRY</div><div class="currency">🇸🇦 <b>SR</b> SAR</div>
+        </div>
+        <p class="micro" style="text-align:center"><span data-ar>الأسعار الحية تظهر داخل التطبيق؛ الأرقام هنا ليست أسعاراً ثابتة.</span><span data-en>Live rates are shown in the app; figures are intentionally not hard-coded on this website.</span><span data-fa>نرخ‌های به‌روز در برنامه نمایش داده می‌شوند؛ ارقام این صفحه ثابت نیستند.</span></p>
+      </section>
 
-</div>
+      <section class="section" id="features">
+        <div class="section-head">
+          <div class="kicker">MADE FOR EVERYDAY USE</div>
+          <h2><span data-ar>أكثر من مجرد أسعار</span><span data-en>More than just rates</span><span data-fa>فراتر از نمایش نرخ‌ها</span></h2>
+          <p><span data-ar>أدوات عملية لمتابعة السوق والتحويل بسرعة، مع خيارات تناسب طريقة استخدامك.</span><span data-en>Practical tools to follow the market and convert currencies, with settings that fit the way you use the app.</span><span data-fa>ابزارهای کاربردی برای پیگیری بازار و تبدیل سریع ارز، با تنظیماتی متناسب با شیوه استفاده شما.</span></p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">⇄</div><h3 data-ar>حاسبة تحويل العملات</h3><h3 data-en>Currency converter</h3><h3 data-fa>مبدل ارز</h3><p data-ar>حوّل بين الدولار والدينار والتومان و30 عملة أخرى، مع صندوق خاص لقيمة 1000 دينار بالتومان وكتابتها بالحروف.</p><p data-en>Convert between USD, IQD, toman and 30 other currencies. See the toman value of 1,000 dinars, written out in words.</p><p data-fa>تبدیل میان دلار، دینار، تومان و ۳۰ ارز دیگر؛ همراه با نمایش ارزش ۱۰۰۰ دینار به تومان و نوشتن آن به حروف.</p></article>
+          <article class="feature"><div class="feature-icon">↗</div><h3 data-ar>اتجاه تغيّر السعر</h3><h3 data-en>Price movement</h3><h3 data-fa>جهت تغییر قیمت</h3><p data-ar>سهم أخضر أو أحمر يوضح ما إذا كان السعر قد ارتفع أو انخفض في آخر تغيير.</p><p data-en>Green and red indicators show whether the rate rose or fell in its latest change.</p><p data-fa>فلش سبز یا قرمز نشان می‌دهد قیمت در آخرین تغییر افزایش یا کاهش داشته است.</p></article>
+          <article class="feature"><div class="feature-icon">▥</div><h3 data-ar>مؤشر الأسعار</h3><h3 data-en>Price index</h3><h3 data-fa>شاخص قیمت</h3><p data-ar>رسم بياني لليوم أو الأسبوع أو الشهر أو السنة، مع حفظ البيانات على جهازك.</p><p data-en>View daily, weekly, monthly or yearly charts, with history stored on your device.</p><p data-fa>نمودار روزانه، هفتگی، ماهانه یا سالانه؛ با ذخیره تاریخچه روی دستگاه شما.</p></article>
+          <article class="feature"><div class="feature-icon">▣</div><h3 data-ar>ويدجت الشاشة الرئيسية</h3><h3 data-en>Home-screen widget</h3><h3 data-fa>ابزارک صفحه اصلی</h3><p data-ar>اطّلع على أهم الأسعار مباشرة من الشاشة الرئيسية دون فتح التطبيق.</p><p data-en>Check key rates directly from your home screen without opening the app.</p><p data-fa>بدون باز کردن برنامه، نرخ‌های مهم را مستقیماً در صفحه اصلی ببینید.</p></article>
+          <article class="feature"><div class="feature-icon">♧</div><h3 data-ar>تنبيهات تغيّر السعر</h3><h3 data-en>Price notifications</h3><h3 data-fa>اعلان تغییر قیمت</h3><p data-ar>فعّل الإشعارات لتصلك تنبيهات عند تغيّر الأسعار، مع خيار صوت الإشعار.</p><p data-en>Enable notifications to get alerts when rates change, with an optional alert sound.</p><p data-fa>با فعال کردن اعلان‌ها هنگام تغییر نرخ‌ها مطلع شوید؛ صدای اعلان نیز قابل تنظیم است.</p></article>
+          <article class="feature"><div class="feature-icon">◎</div><h3 data-ar>ثلاث لغات ومشاركة سهلة</h3><h3 data-en>Three languages and sharing</h3><h3 data-fa>سه زبان و اشتراک‌گذاری</h3><p data-ar>واجهة بالعربية والإنجليزية والفارسية، مع إمكانية مشاركة الأسعار كنص أو صورة.</p><p data-en>Use Arabic, English or Persian, and share rates as text or an image.</p><p data-fa>رابط کاربری به فارسی، عربی و انگلیسی؛ همراه با امکان اشتراک‌گذاری نرخ‌ها به‌صورت متن یا تصویر.</p></article>
+        </div>
+      </section>
 
-<div class="currencies">
-    <div class="currency">🇬🇧 GBP</div>
-    <div class="currency">🇪🇺 EUR</div>
-    <div class="currency">🇨🇳 CNY</div>
-    <div class="currency">🇦🇪 AED</div>
-    <div class="currency">🇹🇷 TRY</div>
-    <div class="currency">🇸🇦 SAR</div>
-</div>
+      <section class="section" id="screens">
+        <div class="section-head">
+          <div class="kicker">APP PREVIEW</div>
+          <h2><span data-ar>تعرّف على صرّاف</span><span data-en>Take a closer look</span><span data-fa>نگاهی به صرّاف</span></h2>
+          <p><span data-ar>لقطات فعلية من التطبيق، تشمل الأسعار والحاسبة والإعدادات والويدجت.</span><span data-en>Actual app screens showing rates, conversion, settings and the home-screen widget.</span><span data-fa>تصاویر واقعی از برنامه؛ شامل نرخ‌ها، مبدل، تنظیمات و ابزارک صفحه اصلی.</span></p>
+        </div>
+        <div class="gallery" id="gallery">
+          <figure class="gallery-card" data-lang="ar"><img src="assets/ar-home.webp" alt="واجهة الأسعار في تطبيق صرّاف"><figcaption data-ar>أسعار الصرف والذهب</figcaption></figure>
+          <figure class="gallery-card" data-lang="ar"><img src="assets/ar-currencies.webp" alt="اختيار العملات وترتيبها"><figcaption data-ar>اختر عملاتك ورتّبها</figcaption></figure>
+          <figure class="gallery-card" data-lang="ar"><img src="assets/ar-updates.webp" alt="التحديث التلقائي والإشعارات"><figcaption data-ar>التحديث والتنبيهات</figcaption></figure>
+          <figure class="gallery-card" data-lang="ar"><img src="assets/ar-widget.webp" alt="ويدجت أسعار الصرف"><figcaption data-ar>أداة الشاشة الرئيسية</figcaption></figure>
+          <figure class="gallery-card" data-lang="en"><img src="assets/en-home.webp" alt="Saraf exchange rates screen"><figcaption data-en>Exchange rates and gold</figcaption></figure>
+          <figure class="gallery-card" data-lang="en"><img src="assets/en-currencies.webp" alt="Saraf currency selector"><figcaption data-en>Search and select currencies</figcaption></figure>
+          <figure class="gallery-card" data-lang="en"><img src="assets/en-settings.webp" alt="Saraf settings"><figcaption data-en>Personalise your settings</figcaption></figure>
+          <figure class="gallery-card" data-lang="en"><img src="assets/en-widget.webp" alt="Saraf home screen widget"><figcaption data-en>Home-screen widget</figcaption></figure>
+          <figure class="gallery-card" data-lang="fa"><img src="assets/fa-home.webp" alt="نمای اصلی برنامه صرّاف"><figcaption data-fa>نمایش نرخ ارز و طلا</figcaption></figure>
+        </div>
+        <div class="gallery-tools" aria-label="Screenshot language">
+          <button class="active" type="button" data-show="ar">العربية</button>
+          <button type="button" data-show="en">English</button>
+          <button type="button" data-show="fa">فارسی</button>
+        </div>
+      </section>
 
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:20px">
-    <span data-ar>الأسعار الفعلية والمحدثة متوفرة داخل التطبيق.</span>
-    <span data-en>Live rates are available inside the app.</span>
-    <span data-fa>نرخ‌های به‌روز در داخل برنامه در دسترس هستند.</span>
-</p>
-```
+      <section class="section" id="sources">
+        <div class="section-head">
+          <div class="kicker">TRANSPARENCY</div>
+          <h2><span data-ar>مصادر البيانات وطريقة التحديث</span><span data-en>Data sources and updates</span><span data-fa>منابع داده و به‌روزرسانی</span></h2>
+          <p><span data-ar>نعرض مصادر البيانات بوضوح، ونوضح متى يمكن أن تتغير الأسعار.</span><span data-en>We identify the data providers and explain how often rates may change.</span><span data-fa>منابع داده را شفاف معرفی می‌کنیم و زمان‌بندی تغییر نرخ‌ها را توضیح می‌دهیم.</span></p>
+        </div>
+        <div class="detail-layout">
+          <div class="detail-card">
+            <h3><span data-ar>مصادر الأسعار</span><span data-en>Rate providers</span><span data-fa>منابع نرخ‌ها</span></h3>
+            <div class="source-list">
+              <div class="source"><span data-ar>الدينار العراقي والذهب</span><span data-en>Iraqi dinar and gold</span><span data-fa>دینار عراق و طلا</span><a href="https://iraqsm.com/" target="_blank" rel="noopener">IQWealth ↗</a></div>
+              <div class="source"><span data-ar>التومان الإيراني</span><span data-en>Iranian toman</span><span data-fa>تومان ایران</span><a href="https://priceto.day/" target="_blank" rel="noopener">priceto.day ↗</a></div>
+              <div class="source"><span data-ar>مصدر احتياطي للتومان</span><span data-en>Backup toman source</span><span data-fa>منبع جایگزین تومان</span><a href="https://arzdigital.com/" target="_blank" rel="noopener">arzdigital.com ↗</a></div>
+              <div class="source"><span data-ar>العملات العالمية</span><span data-en>World currencies</span><span data-fa>ارزهای جهانی</span><a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener">exchange-api ↗</a></div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <h3><span data-ar>متى تتحدث الأسعار؟</span><span data-en>How often are rates updated?</span><span data-fa>نرخ‌ها چه زمانی به‌روز می‌شوند؟</span></h3>
+            <ul>
+              <li><span data-ar>يمكن ضبط التحديث في الخلفية كل 15 دقيقة أو 30 دقيقة أو ساعة أو 3 ساعات، والافتراضي ساعة.</span><span data-en>Background updates can be set to every 15 minutes, 30 minutes, 1 hour or 3 hours. The default is 1 hour.</span><span data-fa>به‌روزرسانی پس‌زمینه را می‌توان روی ۱۵ دقیقه، ۳۰ دقیقه، ۱ ساعت یا ۳ ساعت تنظیم کرد؛ مقدار پیش‌فرض ۱ ساعت است.</span></li>
+              <li><span data-ar>قد يؤخر نظام الهاتف التحديث لتوفير البطارية.</span><span data-en>Your phone's operating system may delay background updates to save battery.</span><span data-fa>سیستم‌عامل گوشی ممکن است برای صرفه‌جویی در باتری، به‌روزرسانی پس‌زمینه را به تأخیر بیندازد.</span></li>
+              <li><span data-ar>مصادر الدينار والتومان تتحدث خلال ساعات عمل السوق، بينما يُحدّث الذهب والعملات العالمية مرة يومياً.</span><span data-en>Dinar and toman sources update during market hours. Gold and global currencies are updated once a day.</span><span data-fa>منابع دینار و تومان در ساعات فعالیت بازار به‌روز می‌شوند؛ طلا و ارزهای جهانی روزی یک‌بار به‌روزرسانی می‌شوند.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="disclaimer"><strong><span data-ar>تنويه:</span><span data-en>Disclaimer:</span><span data-fa>توجه:</span></strong>
+          <span data-ar> الأسعار تقديرية للاطلاع فقط، وقد تختلف عن الأسعار الفعلية لدى الصرّافين. المعلومات ليست نصيحة مالية أو توصية بالشراء أو البيع.</span>
+          <span data-en> Rates are indicative and for information only. Actual exchange prices may differ from those offered by money changers. Nothing in the app is financial advice or a recommendation to buy or sell.</span>
+          <span data-fa> نرخ‌ها تقریبی و صرفاً برای اطلاع‌رسانی هستند و ممکن است با نرخ واقعی صرافی‌ها تفاوت داشته باشند. این اطلاعات توصیه مالی یا پیشنهاد خرید و فروش نیست.</span>
+        </div>
+      </section>
 
-\</section>
+      <section class="section" id="download">
+        <div class="download-box">
+          <div>
+            <h2><span data-ar>حمّل صرّاف وابقَ على اطلاع</span><span data-en>Get Saraf and stay informed</span><span data-fa>صرّاف را دریافت کنید و به‌روز بمانید</span></h2>
+            <p><span data-ar>تطبيق مجاني، بدون إعلانات، ولا يجمع بياناتك الشخصية.</span><span data-en>Free to use, ad-free, and does not collect your personal data.</span><span data-fa>رایگان، بدون تبلیغات و بدون جمع‌آوری اطلاعات شخصی شما.</span></p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/AlaaKam/Saraf/releases/latest/download/Saraf-store.apk"><span>↓</span><span data-ar>تنزيل APK</span><span data-en>Download APK</span><span data-fa>دانلود APK</span></a>
+        </div>
+      </section>
+    </main>
 
-\<section id="features">
+    <footer>
+      <div>© <span id="year"></span> Saraf · صرّاف</div>
+      <div><a href="privacy.html"><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span><span data-fa>حریم خصوصی</span></a>　·　<a href="mailto:ak@alaa.design">ak@alaa.design</a></div>
+      <div class="ltr">Made with care by AK</div>
+    </footer>
+  </div>
 
-```
-<div class="section-title">
-    <h2>
-        <span data-ar>أكثر من مجرد أسعار</span>
-        <span data-en>More Than Just Rates</span>
-        <span data-fa>فراتر از نمایش نرخ‌ها</span>
-    </h2>
-    <p>
-        <span data-ar>أدوات عملية لمتابعة السوق والتحويل بسرعة.</span>
-        <span data-en>Practical tools to follow the market and convert currencies.</span>
-        <span data-fa>ابزارهای کاربردی برای پیگیری بازار و تبدیل ارز.</span>
-    </p>
-</div>
-
-<div class="features">
-
-    <article class="feature">
-        <div class="feature-icon">⇄</div>
-        <h3><span data-ar>حاسبة تحويل العملات</span><span data-en>Currency Converter</span><span data-fa>مبدل ارز</span></h3>
-        <p><span data-ar>التحويل بين الدولار والدينار والتومان و30 عملة أخرى، مع كتابة قيمة 1000 دينار بالتومان بالحروف.</span><span data-en>Convert USD, IQD, toman and 30 other currencies, including the value of 1,000 dinars in toman written out in words.</span><span data-fa>تبدیل دلار، دینار، تومان و ۳۰ ارز دیگر، همراه با نمایش ارزش ۱۰۰۰ دینار به حروف.</span></p>
-    </article>
-
-    <article class="feature">
-        <div class="feature-icon">↗</div>
-        <h3><span data-ar>اتجاه تغيّر السعر</span><span data-en>Price Movement</span><span data-fa>جهت تغییر قیمت</span></h3>
-        <p><span data-ar>سهم أخضر أو أحمر يوضح ارتفاع السعر أو انخفاضه في آخر تغيير.</span><span data-en>Green and red arrows indicate the latest price increase or decrease.</span><span data-fa>فلش سبز یا قرمز افزایش یا کاهش آخرین قیمت را نشان می‌دهد.</span></p>
-    </article>
-
-    <article class="feature">
-        <div class="feature-icon">▥</div>
-        <h3><span data-ar>مؤشر الأسعار</span><span data-en>Price Index</span><span data-fa>شاخص قیمت</span></h3>
-        <p><span data-ar>رسوم بيانية لليوم والأسبوع والشهر والسنة، محفوظة على جهازك.</span><span data-en>Daily, weekly, monthly and yearly charts stored on your device.</span><span data-fa>نمودار روزانه، هفتگی، ماهانه و سالانه ذخیره‌شده روی دستگاه.</span></p>
-    </article>
-
-    <article class="feature">
-        <div class="feature-icon">▣</div>
-        <h3><span data-ar>ويدجت الشاشة الرئيسية</span><span data-en>Home Screen Widget</span><span data-fa>ابزارک صفحه اصلی</span></h3>
-        <p><span data-ar>تابع الأسعار مباشرة من الشاشة الرئيسية.</span><span data-en>Follow rates directly from your home screen.</span><span data-fa>نرخ‌ها را مستقیماً از صفحه اصلی دنبال کنید.</span></p>
-    </article>
-
-    <article class="feature">
-        <div class="feature-icon">♧</div>
-        <h3><span data-ar>تنبيهات تغيّر السعر</span><span data-en>Price Notifications</span><span data-fa>اعلان تغییر قیمت</span></h3>
-        <p><span data-ar>استقبل إشعارات عند تغيّر الأسعار مع إمكانية تخصيص صوت التنبيه.</span><span data-en>Receive notifications when rates change and customise alert sounds.</span><span data-fa>هنگام تغییر قیمت اعلان دریافت کنید و صدای آن را تنظیم کنید.</span></p>
-    </article>
-
-    <article class="feature">
-        <div class="feature-icon">◎</div>
-        <h3><span data-ar>ثلاث لغات ومشاركة سهلة</span><span data-en>Three Languages & Sharing</span><span data-fa>سه زبان و اشتراک‌گذاری</span></h3>
-        <p><span data-ar>العربية والإنجليزية والفارسية، مع مشاركة الأسعار كنص أو صورة.</span><span data-en>Arabic, English and Persian, with rates shareable as text or images.</span><span data-fa>فارسی، عربی و انگلیسی؛ همراه با امکان اشتراک‌گذاری نرخ‌ها به‌صورت متن یا تصویر.</span></p>
-    </article>
-
-</div>
-```
-
-\</section>
-
-\<section id="screens">
-
-```
-<div class="section-title">
-    <h2>
-        <span data-ar>تعرّف على التطبيق</span>
-        <span data-en>Explore the App</span>
-        <span data-fa>با برنامه آشنا شوید</span>
-    </h2>
-    <p>
-        <span data-ar>لقطات فعلية من تطبيق صرّاف.</span>
-        <span data-en>Actual screenshots from Saraf.</span>
-        <span data-fa>تصاویر واقعی از برنامه صرّاف.</span>
-    </p>
-</div>
-
-<div class="screenshots">
-    <img src="assets/ar-home.webp" alt="Saraf Arabic home screen">
-    <img src="assets/ar-currencies.webp" alt="Saraf currencies">
-    <img src="assets/ar-updates.webp" alt="Saraf updates">
-    <img src="assets/ar-widget.webp" alt="Saraf widget">
-</div>
-```
-
-\</section>
-
-\<section id="sources">
-
-```
-<div class="section-title">
-    <h2>
-        <span data-ar>مصادر البيانات والتحديث</span>
-        <span data-en>Data Sources & Updates</span>
-        <span data-fa>منابع داده و به‌روزرسانی</span>
-    </h2>
-</div>
-
-<div class="sources">
-
-    <div class="source-card">
-        <h3><span data-ar>مصادر الأسعار</span><span data-en>Rate Sources</span><span data-fa>منابع نرخ‌ها</span></h3>
-
-        <p>الدينار العراقي والذهب:
-            <a href="https://iraqsm.com/" target="_blank">IQWealth</a>
-        </p>
-
-        <p>التومان الإيراني:
-            <a href="https://priceto.day/" target="_blank">PriceTo</a>
-        </p>
-
-        <p>المصدر الاحتياطي:
-            <a href="https://arzdigital.com/" target="_blank">ArzDigital</a>
-        </p>
-
-        <p>العملات العالمية:
-            <a href="https://github.com/fawazahmed0/exchange-api" target="_blank">Exchange API</a>
-        </p>
-    </div>
-
-    <div class="source-card">
-        <h3><span data-ar>تكرار التحديث</span><span data-en>Update Frequency</span><span data-fa>زمان‌بندی به‌روزرسانی</span></h3>
-
-        <p><span data-ar>التحديث في الخلفية كل 15 أو 30 دقيقة أو ساعة أو 3 ساعات حسب اختيارك، والافتراضي ساعة واحدة.</span><span data-en>Background updates every 15 minutes, 30 minutes, 1 hour or 3 hours. Default: 1 hour.</span><span data-fa>به‌روزرسانی پس‌زمینه هر ۱۵ دقیقه، ۳۰ دقیقه، ۱ ساعت یا ۳ ساعت. پیش‌فرض: ۱ ساعت.</span></p>
-
-        <p><span data-ar>قد يؤخر نظام الهاتف التحديث لتوفير البطارية.</span><span data-en>Your phone may delay background updates to save battery.</span><span data-fa>سیستم‌عامل گوشی ممکن است برای صرفه‌جویی در باتری، به‌روزرسانی را به تأخیر بیندازد.</span></p>
-
-        <p><span data-ar>مصادر الدينار والتومان تتحدث خلال ساعات السوق، والذهب والعملات العالمية مرة يومياً.</span><span data-en>Dinar and toman sources update during market hours. Gold and global currencies update once daily.</span><span data-fa>منابع دینار و تومان در ساعات بازار به‌روز می‌شوند؛ طلا و ارزهای جهانی روزی یک‌بار.</span></p>
-    </div>
-
-</div>
-
-<p style="margin-top:25px;color:var(--gold);font-size:13px">
-    <span data-ar>تنويه: الأسعار تقديرية للاطلاع فقط وليست نصيحة مالية.</span>
-    <span data-en>Disclaimer: Rates are indicative and for information only, not financial advice.</span>
-    <span data-fa>توجه: نرخ‌ها تقریبی و صرفاً جهت اطلاع هستند و توصیه مالی محسوب نمی‌شوند.</span>
-</p>
-```
-
-\</section>
-
-\<section>
-
-```
-<div class="download">
-
-    <div>
-        <h2>
-            <span data-ar>حمّل صرّاف وابقَ على اطلاع</span>
-            <span data-en>Get Saraf and Stay Informed</span>
-            <span data-fa>صرّاف را دریافت کنید</span>
-        </h2>
-
-        <p>
-            <span data-ar>مجاني، بدون إعلانات، ولا يجمع بياناتك الشخصية.</span>
-            <span data-en>Free, ad-free, and does not collect your personal data.</span>
-            <span data-fa>رایگان، بدون تبلیغات و بدون جمع‌آوری اطلاعات شخصی.</span>
-        </p>
-    </div>
-
-    <a class="btn primary" href="https://github.com/AlaaKam/Saraf/releases/latest/download/Saraf-store.apk">
-        ↓ <span data-ar>تحميل APK</span><span data-en>Download APK</span><span data-fa>دانلود APK</span>
-    </a>
-
-</div>
-```
-
-\</section>
-
-\</main>
-
-\<footer>
-&#x20;   \<div>© \<span id="year">\</span> Saraf\</div>
-
-```
-<div>
-    <a href="privacy.html">
-        <span data-ar>سياسة الخصوصية</span>
-        <span data-en>Privacy Policy</span>
-        <span data-fa>حریم خصوصی</span>
-    </a>
-</div>
-
-<div>Made with care by AK</div>
-```
-
-\</footer>
-
-\</div>
-
-\<script> document.getElementById('year').textContent = new Date().getFullYear();  function changeLanguage() {      const html = document.documentElement;      let current = html.lang;      let next = current === 'ar' ? 'en' :                current === 'en' ? 'fa' : 'ar';      html.lang = next;      html.dir = next === 'en' ? 'ltr' : 'rtl';      document.body.classList.remove('en','fa');      if(next === 'en') {         document.body.classList.add('en');     }      if(next === 'fa') {         document.body.classList.add('fa');     }      document.querySelector('.lang').textContent =         next === 'ar' ? 'EN' :         next === 'en' ? 'فارسی' : 'عربي';      try {         localStorage.setItem('saraf-language', next);     } catch(e) {} }  try {     const saved = localStorage.getItem('saraf-language');      if(saved && ['ar','en','fa'].includes(saved)) {          document.documentElement.lang = saved;          document.documentElement.dir =             saved === 'en' ? 'ltr' : 'rtl';          if(saved === 'en') {             document.body.classList.add('en');         }          if(saved === 'fa') {             document.body.classList.add('fa');         }          document.querySelector('.lang').textContent =             saved === 'ar' ? 'EN' :             saved === 'en' ? 'فارسی' : 'عربي';     } } catch(e) {} \</script>
-
-\</body> \</html>
+  <script>
+    const html = document.documentElement;
+    const langBtn = document.getElementById('langBtn');
+    const langNames = ['ar','en','fa'];
+    const langLabels = {ar:'EN',en:'فارسی',fa:'عربي'};
+    function setLanguage(lang){
+      if(!langNames.includes(lang)) lang='ar';
+      html.lang=lang;
+      html.dir=lang==='en'?'ltr':'rtl';
+      document.body.classList.toggle('en',lang==='en');
+      document.body.classList.toggle('fa',lang==='fa');
+      langBtn.textContent=langLabels[lang];
+      document.querySelectorAll('.gallery-card').forEach(card=>{
+        card.hidden = card.dataset.lang !== lang;
+      });
+      document.querySelectorAll('[data-show]').forEach(btn=>{
+        btn.classList.toggle('active',btn.dataset.show===lang);
+      });
+      try{localStorage.setItem('saraf-lang',lang)}catch(e){}
+    }
+    langBtn.addEventListener('click',()=>{
+      const current=html.lang;
+      setLanguage(current==='ar'?'en':current==='en'?'fa':'ar');
+    });
+    document.querySelectorAll('[data-show]').forEach(btn=>{
+      btn.addEventListener('click',()=>setLanguage(btn.dataset.show));
+    });
+    document.getElementById('year').textContent=new Date().getFullYear();
+    try{setLanguage(localStorage.getItem('saraf-lang')||'ar')}catch(e){setLanguage('ar')}
+    document.getElementById('menuBtn').addEventListener('click',()=>{
+      document.getElementById('features').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
